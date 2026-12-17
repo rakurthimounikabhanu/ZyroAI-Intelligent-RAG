@@ -1,0 +1,27 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Confidential source documents
+data/**/*.pdf
+data/**/private/
+
+# Generated local indexes, caches, and Python artifacts
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+final_submission.csv
+*.ipynb
+LOOM_SCRIPT.md

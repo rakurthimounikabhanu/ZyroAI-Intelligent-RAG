@@ -1,0 +1,20 @@
+[theme]
+base = "dark"
+primaryColor = "#8CE6C0"
+backgroundColor = "#101713"
+secondaryBackgroundColor = "#17221C"
+textColor = "#EEF5F0"
+font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#8CE6C0"
+backgroundColor = "#121B16"
+secondaryBackgroundColor = "#17221C"
+textColor = "#EEF5F0"
+
+[server]
+headless = true
+address = "127.0.0.1"
+port = 8501
+enableCORS = true
+enableXsrfProtection = true
