@@ -2,10 +2,15 @@ from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
+from rag_engine import PolicyRagEngine
+
 
 class FakeRagEngine:
     def __init__(self):
         self.questions = []
+
+    def get_policy_catalog(self):
+        return PolicyRagEngine().get_policy_catalog()
 
     def ask(self, question, tracing_enabled=False):
         self.questions.append(question)
@@ -89,4 +94,6 @@ def test_chat_controls_policy_search_and_settings():
         tracing = next(item for item in app.checkbox if item.label == "Enable privacy-safe LangSmith tracing")
         tracing.set_value(True).run()
         assert app.session_state["langsmith_tracing"] is True
+        next(button for button in app.button if button.label.endswith("New chat")).click().run()
+        assert app.session_state["current_view"] == "Chat"
         assert not app.exception

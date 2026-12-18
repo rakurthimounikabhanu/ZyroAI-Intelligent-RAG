@@ -42,6 +42,11 @@ def _new_conversation() -> None:
     st.session_state.confirm_clear = False
 
 
+def _activate_conversation(conversation_id: str) -> None:
+    st.session_state.active_conversation_id = conversation_id
+    st.session_state.current_view = "Chat"
+
+
 def _submit_question(question: str, regenerate_index: int | None = None) -> None:
     conversation = st.session_state.conversations[st.session_state.active_conversation_id]
     question = question.strip()
@@ -268,9 +273,12 @@ def _render_sidebar() -> None:
             '<div><strong>ZyroAI</strong><small>Your Intelligent Workplace Assistant</small></div></div>',
             unsafe_allow_html=True,
         )
-        if st.button("＋  New chat", use_container_width=True, type="primary"):
-            _new_conversation()
-            st.rerun()
+        st.button(
+            "＋  New chat",
+            use_container_width=True,
+            type="primary",
+            on_click=_new_conversation,
+        )
 
         st.markdown('<div class="sidebar-label">WORKSPACE</div>', unsafe_allow_html=True)
         st.radio(
@@ -281,15 +289,14 @@ def _render_sidebar() -> None:
         )
         st.markdown('<div class="sidebar-label">RECENT CONVERSATIONS</div>', unsafe_allow_html=True)
         for conversation_id, conversation in reversed(list(st.session_state.conversations.items())):
-            if st.button(
+            st.button(
                 conversation["title"],
                 key=f"conversation_{conversation_id}",
                 use_container_width=True,
                 type="secondary" if conversation_id == st.session_state.active_conversation_id else "tertiary",
-            ):
-                st.session_state.active_conversation_id = conversation_id
-                st.session_state.current_view = "Chat"
-                st.rerun()
+                on_click=_activate_conversation,
+                args=(conversation_id,),
+            )
 
         if st.button("Clear chat history", use_container_width=True):
             st.session_state.confirm_clear = True
